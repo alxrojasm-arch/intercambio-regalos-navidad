@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>🎄 Intercambio de Regalos Navideño</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rojo: #9b1b1b;
+      --rojo-oscuro: #6b0f0f;
+      --verde: #1a4d2e;
+      --verde-claro: #2d6a4f;
+      --dorado: #c9a227;
+      --dorado-claro: #e8d48b;
+      --crema: #faf6f0;
+      --blanco: #ffffff;
+      --sombra: rgba(0,0,0,0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(160deg, #0d1f17 0%, #1a3a2a 40%, #2a1a1a 100%);
+      min-height: 100vh;
+      color: var(--crema);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Nieve sutil */
+    .snow {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background-image: 
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 160px 120px, #fff, transparent);
+      background-size: 200px 200px;
+      animation: snow 18s linear infinite;
+      opacity: 0.45;
+    }
+    @keyframes snow {
+      0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+      100% { background-position: 0 200px, 40px 200px, -20px 200px, 60px 200px, -40px 200px; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-top: 12px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--dorado-claro);
+      letter-spacing: 1px;
+      text-shadow: 0 2px 12px rgba(201,162,39,0.35);
+      line-height: 1.25;
+    }
+
+    header .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: #c8d5c0;
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(26,77,46,0.85), rgba(20,50,35,0.92));
+      border: 1px solid rgba(201,162,39,0.35);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--dorado);
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #b8c9b0;
+      margin-bottom: 7px;
+      font-weight: 500;
+    }
+
+    select, input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(201,162,39,0.3);
+      background: rgba(10,25,18,0.7);
+      color: var(--crema);
+      font-size: 1.05rem;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 18px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--dorado);
+      box-shadow: 0 0 0 3px rgba(201,162,39,0.2);
+    }
+
+    select option {
+      background: #1a3a2a;
+      color: var(--crema);
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+      text-transform: uppercase;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rojo), var(--rojo-oscuro));
+      color: white;
+      box-shadow: 0 6px 20px rgba(155,27,27,0.4);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #b32323, var(--rojo));
+      box-shadow: 0 8px 25px rgba(155,27,27,0.5);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--dorado), #a8841c);
+      color: #1a1a1a;
+      box-shadow: 0 6px 20px rgba(201,162,39,0.35);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #e0b830, var(--dorado));
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(201,162,39,0.5);
+      color: var(--dorado-claro);
+      margin-top: 12px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(201,162,39,0.12);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Roulette */
+    .roulette-wrapper {
+      display: none;
+      text-align: center;
+      margin: 10px 0 20px;
+    }
+
+    .roulette-wrapper.active {
+      display: block;
+    }
+
+    .roulette-frame {
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 2px solid var(--dorado);
+      background: rgba(0,0,0,0.45);
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+      margin-bottom: 16px;
+    }
+
+    .roulette-frame::before,
+    .roulette-frame::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 55px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .roulette-frame::before {
+      top: 0;
+      background: linear-gradient(to bottom, rgba(10,20,15,0.95), transparent);
+    }
+    .roulette-frame::after {
+      bottom: 0;
+      background: linear-gradient(to top, rgba(10,20,15,0.95), transparent);
+    }
+
+    .roulette-pointer {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 48px;
+      margin-top: -24px;
+      border-top: 2px solid var(--dorado);
+      border-bottom: 2px solid var(--dorado);
+      background: rgba(201,162,39,0.12);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .roulette-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      transition: transform 0.05s linear;
+    }
+
+    .roulette-item {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .roulette-item.highlight {
+      color: var(--dorado-claro);
+      font-weight: 700;
+      text-shadow: 0 0 12px rgba(201,162,39,0.6);
+    }
+
+    .result-box {
+      display: none;
+      text-align: center;
+      padding: 22px 16px;
+      background: rgba(0,0,0,0.35);
+      border-radius: 14px;
+      border: 1px solid rgba(201,162,39,0.4);
+      margin-top: 10px;
+    }
+
+    .result-box.show {
+      display: block;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-box .label {
+      font-size: 0.85rem;
+      color: #a8b8a0;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .result-box .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--dorado-claro);
+      font-weight: 700;
+      text-shadow: 0 0 20px rgba(201,162,39,0.4);
+    }
+
+    .result-box .msg {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: #c8d5c0;
+      line-height: 1.45;
+    }
+
+    /* Admin */
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 16px 0;
+    }
+
+    .admin-table th {
+      text-align: left;
+      padding: 10px 8px;
+      color: var(--dorado);
+      border-bottom: 1px solid rgba(201,162,39,0.3);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .admin-table td {
+      padding: 11px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: #d4e0d0;
+    }
+
+    .admin-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .code-badge {
+      font-family: monospace;
+      background: rgba(0,0,0,0.4);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      color: var(--dorado-claro);
+      letter-spacing: 1px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid transparent;
+      color: #a8b8a0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: rgba(201,162,39,0.15);
+      border-color: rgba(201,162,39,0.4);
+      color: var(--dorado-claro);
+    }
+
+    .msg-error {
+      background: rgba(155,27,27,0.25);
+      border: 1px solid rgba(155,27,27,0.5);
+      color: #ffb0b0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .msg-error.show {
+      display: block;
+    }
+
+    .msg-success {
+      background: rgba(45,106,79,0.3);
+      border: 1px solid rgba(45,106,79,0.5);
+      color: #a8e0c0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .msg-success.show {
+      display: block;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.78rem;
+      color: #7a8f78;
+      line-height: 1.5;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,162,39,0.35), transparent);
+      margin: 22px 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 400px) {
+      header h1 { font-size: 1.55rem; }
+      .card { padding: 22px 16px; }
+      .result-box .name { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+
+  <div class="container">
+    <header>
+      <h1>🎄 Intercambio de Regalos</h1>
+      <p class="subtitle">Navidad 2026 · Solo tú verás a quién te tocó</p>
+    </header>
+
+    <!-- PANTALLA INICIAL -->
+    <div id="screen-home" class="card">
+      <h2>Bienvenido/a</h2>
+      <p style="text-align:center; color:#b8c9b0; margin-bottom:22px; font-size:0.95rem; line-height:1.5;">
+        Selecciona cómo deseas entrar
+      </p>
+      <button class="btn btn-primary" onclick="showParticipant()">Soy participante</button>
+      <button class="btn btn-outline" onclick="showAdminLogin()" style="margin-top:12px;">Administrador</button>
+    </div>
+
+    <!-- PARTICIPANTE -->
+    <div id="screen-participant" class="card hidden">
+      <h2>Descubre a quién regalar</h2>
+      
+      <div id="error-msg" class="msg-error"></div>
+      <div id="success-msg" class="msg-success"></div>
+
+      <div id="form-area">
+        <label for="name-select">Tu nombre</label>
+        <select id="name-select">
+          <option value="">— Selecciona tu nombre —</option>
+        </select>
+
+        <label for="code-input">Tu código personal</label>
+        <input type="text" id="code-input" placeholder="Ej: ABC123" maxlength="8" autocomplete="off" spellcheck="false" />
+
+        <button class="btn btn-primary" id="btn-discover" onclick="startDiscover()">Descubrir</button>
+      </div>
+
+      <!-- Ruleta -->
+      <div id="roulette-area" class="roulette-wrapper">
+        <div class="roulette-frame">
+          <div class="roulette-pointer"></div>
+          <div class="roulette-track" id="roulette-track"></div>
+        </div>
+        <p style="font-size:0.9rem; color:#a8b8a0;">La ruleta está girando…</p>
+      </div>
+
+      <!-- Resultado -->
+      <div id="result-area" class="result-box">
+        <div class="label">Te tocó regalarle a</div>
+        <div class="name" id="result-name">—</div>
+        <div class="msg">¡Que encuentres el regalo perfecto!<br>Recuerda mantener el secreto 🎁</div>
+      </div>
+
+      <div class="divider"></div>
+      <button class="btn btn-outline" onclick="backHome()">Volver al inicio</button>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div id="screen-admin-login" class="card hidden">
+      <h2>Acceso Administrador</h2>
+      <div id="admin-error" class="msg-error"></div>
+      <label for="admin-pass">Contraseña</label>
+      <input type="password" id="admin-pass" placeholder="••••••••" />
+      <button class="btn btn-gold" onclick="loginAdmin()">Entrar</button>
+      <button class="btn btn-outline" onclick="backHome()">Cancelar</button>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="screen-admin" class="card hidden">
+      <h2>Panel del Administrador</h2>
+
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('asignaciones', this)">Asignaciones</div>
+        <div class="tab" onclick="switchTab('codigos', this)">Códigos</div>
+        <div class="tab" onclick="switchTab('info', this)">Info</div>
+      </div>
+
+      <!-- Tab Asignaciones -->
+      <div id="tab-asignaciones">
+        <p style="font-size:0.88rem; color:#a8b8a0; margin-bottom:12px;">Tabla completa de quién regala a quién:</p>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Quién regala</th>
+              <th>A quién</th>
+            </tr>
+          </thead>
+          <tbody id="table-asignaciones"></tbody>
+        </table>
+      </div>
+
+      <!-- Tab Códigos -->
+      <div id="tab-codigos" class="hidden">
+        <p style="font-size:0.88rem; color:#a8b8a0; margin-bottom:12px;">Comparte cada código de forma privada con la persona correspondiente:</p>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Participante</th>
+              <th>Código</th>
+            </tr>
+          </thead>
+          <tbody id="table-codigos"></tbody>
+        </table>
+      </div>
+
+      <!-- Tab Info -->
+      <div id="tab-info" class="hidden">
+        <p style="font-size:0.9rem; color:#c8d5c0; line-height:1.6; margin-bottom:14px;">
+          <strong style="color:var(--dorado);">Participantes (11):</strong><br>
+          Abby, Eli, Rosario, Dulce, Adriana, Meche, Nahomi, Mamá de Meche, Mary Salazar, Diana, Rosalinda
+        </p>
+        <p style="font-size:0.9rem; color:#c8d5c0; line-height:1.6; margin-bottom:14px;">
+          <strong style="color:var(--dorado);">Restricciones aplicadas:</strong><br>
+          • Grupo 1 no se regalan entre sí: Adriana, Rosario, Diana<br>
+          • Grupo 2 no se regalan entre sí: Meche, Mamá de Meche, Nahomi
+        </p>
+        <p style="font-size:0.85rem; color:#a8b8a0; line-height:1.5;">
+          El sorteo ya está generado y es fijo. Cada persona solo puede ver su propio resultado al introducir su código.
+        </p>
+      </div>
+
+      <div class="divider"></div>
+      <button class="btn btn-outline" onclick="copyAllCodes()">📋 Copiar todos los códigos</button>
+      <button class="btn btn-outline" onclick="logoutAdmin()" style="margin-top:10px;">Cerrar sesión</button>
+    </div>
+
+    <p class="footer-note">
+      Privacidad garantizada · Nadie más verá tu asignación<br>
+      Diseñado con ❤️ para esta Navidad
+    </p>
+  </div>
+
+  <script>
+    // ========== DATOS DEL SORTEO (generados previamente con restricciones) ==========
+    const PARTICIPANTS = [
+      "Abby", "Eli", "Rosario", "Dulce", "Adriana", "Meche",
+      "Nahomi", "Mamá de Meche", "Mary Salazar", "Diana", "Rosalinda"
+    ];
+
+    const ASSIGNMENT = {
+      "Abby": "Rosario",
+      "Eli": "Nahomi",
+      "Rosario": "Eli",
+      "Dulce": "Mamá de Meche",
+      "Adriana": "Mary Salazar",
+      "Meche": "Dulce",
+      "Nahomi": "Diana",
+      "Mamá de Meche": "Abby",
+      "Mary Salazar": "Adriana",
+      "Diana": "Rosalinda",
+      "Rosalinda": "Meche"
+    };
+
+    const CODES = {
+      "Abby": "BCPD6B",
+      "Eli": "TL5FLL",
+      "Rosario": "HAPCVC",
+      "Dulce": "LQ6CE3",
+      "Adriana": "A7UJ42",
+      "Meche": "L3GVS3",
+      "Nahomi": "LN2SXW",
+      "Mamá de Meche": "X6RXMB",
+      "Mary Salazar": "2F47XF",
+      "Diana": "LNCQUL",
+      "Rosalinda": "GCWAMH"
+    };
+
+    const ADMIN_PASSWORD = "Navidad2026";
+
+    // ========== ESTADO ==========
+    let spinning = false;
+    let revealed = JSON.parse(localStorage.getItem('revealed_codes') || '{}');
+
+    // ========== INICIALIZACIÓN ==========
+    function init() {
+      const select = document.getElementById('name-select');
+      PARTICIPANTS.forEach(name => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+
+      // Llenar tablas admin
+      const tAssign = document.getElementById('table-asignaciones');
+      const tCodes = document.getElementById('table-codigos');
+      PARTICIPANTS.forEach(name => {
+        const tr1 = document.createElement('tr');
+        tr1.innerHTML = `<td>${name}</td><td><strong style="color:var(--dorado-claro)">${ASSIGNMENT[name]}</strong></td>`;
+        tAssign.appendChild(tr1);
+
+        const tr2 = document.createElement('tr');
+        tr2.innerHTML = `<td>${name}</td><td><span class="code-badge">${CODES[name]}</span></td>`;
+        tCodes.appendChild(tr2);
+      });
+    }
+
+    // ========== NAVEGACIÓN ==========
+    function hideAll() {
+      ['screen-home', 'screen-participant', 'screen-admin-login', 'screen-admin'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function showParticipant() {
+      hideAll();
+      document.getElementById('screen-participant').classList.remove('hidden');
+      resetParticipantForm();
+    }
+
+    function showAdminLogin() {
+      hideAll();
+      document.getElementById('screen-admin-login').classList.remove('hidden');
+      document.getElementById('admin-pass').value = '';
+      document.getElementById('admin-error').classList.remove('show');
+    }
+
+    function backHome() {
+      hideAll();
+      document.getElementById('screen-home').classList.remove('hidden');
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById('admin-pass').value;
+      if (pass === ADMIN_PASSWORD) {
+        hideAll();
+        document.getElementById('screen-admin').classList.remove('hidden');
+        document.getElementById('admin-error').classList.remove('show');
+      } else {
+        const err = document.getElementById('admin-error');
+        err.textContent = 'Contraseña incorrecta';
+        err.classList.add('show');
+      }
+    }
+
+    function logoutAdmin() {
+      backHome();
+    }
+
+    function switchTab(tab, el) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('tab-asignaciones').classList.add('hidden');
+      document.getElementById('tab-codigos').classList.add('hidden');
+      document.getElementById('tab-info').classList.add('hidden');
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+    }
+
+    // ========== PARTICIPANTE ==========
+    function resetParticipantForm() {
+      document.getElementById('form-area').classList.remove('hidden');
+      document.getElementById('roulette-area').classList.remove('active');
+      document.getElementById('result-area').classList.remove('show');
+      document.getElementById('error-msg').classList.remove('show');
+      document.getElementById('success-msg').classList.remove('show');
+      document.getElementById('name-select').value = '';
+      document.getElementById('code-input').value = '';
+      document.getElementById('btn-discover').disabled = false;
+      spinning = false;
+    }
+
+    function startDiscover() {
+      if (spinning) return;
+
+      const name = document.getElementById('name-select').value;
+      const code = document.getElementById('code-input').value.trim().toUpperCase();
+      const err = document.getElementById('error-msg');
+      err.classList.remove('show');
+
+      if (!name) {
+        err.textContent = 'Por favor selecciona tu nombre';
+        err.classList.add('show');
+        return;
+      }
+      if (!code) {
+        err.textContent = 'Ingresa tu código personal';
+        err.classList.add('show');
+        return;
+      }
+      if (CODES[name] !== code) {
+        err.textContent = 'El código no coincide con ese nombre. Verifica e intenta de nuevo.';
+        err.classList.add('show');
+        return;
+      }
+
+      // Ya revelado antes (opcional: permitir de nuevo o no)
+      if (revealed[code]) {
+        // Mostrar directamente el resultado sin ruleta
+        showResult(ASSIGNMENT[name]);
+        return;
+      }
+
+      // Iniciar ruleta
+      document.getElementById('form-area').classList.add('hidden');
+      document.getElementById('btn-discover').disabled = true;
+      spinRoulette(ASSIGNMENT[name], code);
+    }
+
+    function spinRoulette(winner, code) {
+      spinning = true;
+      const track = document.getElementById('roulette-track');
+      const area = document.getElementById('roulette-area');
+      area.classList.add('active');
+
+      // Construir lista larga de nombres (mezclados) + el ganador al final
+      const items = [];
+      // Muchas vueltas
+      for (let i = 0; i < 18; i++) {
+        const shuffled = [...PARTICIPANTS].sort(() => Math.random() - 0.5);
+        items.push(...shuffled);
+      }
+      // Asegurar que el ganador esté cerca del final
+      items.push(...PARTICIPANTS.filter(p => p !== winner));
+      items.push(winner);
+
+      track.innerHTML = '';
+      items.forEach((n, idx) => {
+        const div = document.createElement('div');
+        div.className = 'roulette-item';
+        div.textContent = n;
+        if (idx === items.length - 1) div.classList.add('highlight');
+        track.appendChild(div);
+      });
+
+      // Posición final: el último item centrado
+      const itemHeight = 48;
+      const finalOffset = (items.length - 1) * itemHeight - (180 / 2) + (itemHeight / 2);
+
+      // Animación con easing
+      let start = null;
+      const duration = 5200; // ms
+      const startY = 0;
+
+      function animate(ts) {
+        if (!start) start = ts;
+        const progress = Math.min((ts - start) / duration, 1);
+        // Ease-out cubic
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const currentY = startY + (finalOffset * ease);
+        track.style.transform = `translateY(-${currentY}px)`;
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          // Terminado
+          setTimeout(() => {
+            revealed[code] = true;
+            localStorage.setItem('revealed_codes', JSON.stringify(revealed));
+            showResult(winner);
+          }, 400);
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    function showResult(name) {
+      document.getElementById('roulette-area').classList.remove('active');
+      document.getElementById('result-name').textContent = name;
+      document.getElementById('result-area').classList.add('show');
+      spinning = false;
+    }
+
+    function copyAllCodes() {
+      let text = '🎄 CÓDIGOS DEL INTERCAMBIO DE REGALOS\n\n';
+      PARTICIPANTS.forEach(p => {
+        text += `${p}: ${CODES[p]}\n`;
+      });
+      text += '\nComparte cada código solo con su dueño/a.';
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Códigos copiados al portapapeles');
+      }).catch(() => {
+        prompt('Copia estos códigos:', text);
+      });
+    }
+
+    // Enter key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        if (!document.getElementById('screen-participant').classList.contains('hidden')) {
+          startDiscover();
+        } else if (!document.getElementById('screen-admin-login').classList.contains('hidden')) {
+          loginAdmin();
+        }
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
